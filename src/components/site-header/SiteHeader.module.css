@@ -30,7 +30,7 @@
 }
 
 .navigation {
-  gap: clamp(1.35rem, 3vw, 2.4rem);
+  gap: clamp(.8rem, 1.6vw, 1.5rem);
   font-size: 0.9rem;
   font-weight: 600;
 }
@@ -67,7 +67,7 @@
 .scrim { display: none; }
 .mobileOnly { display: none; }
 
-@media (max-width: 650px) {
+@media (max-width: 900px) {
   .inner {
     min-height: 4rem;
     grid-template-columns: 1fr auto;

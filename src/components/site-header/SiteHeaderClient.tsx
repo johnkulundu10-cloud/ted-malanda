@@ -8,9 +8,10 @@ import type { PublishedCategory } from "@/lib/content";
 import styles from "./SiteHeader.module.css";
 
 const primaryNavigation = [
-  { href: "/articles?view=list#all-writing", label: "Articles" },
+  { href: "/articles?view=list#all-writing", label: "Writing" },
   { href: "/archive", label: "Archive" },
   { href: "/ted-talk", label: "Ted Talk" },
+  { href: "/conservation", label: "Conservation" },
   { href: "/about", label: "About" },
 ];
 

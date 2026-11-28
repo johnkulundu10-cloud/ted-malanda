@@ -35,11 +35,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     <article className={styles.article}>
       <Link className={styles.back} href="/articles"><ArrowLeft size={15}/> All articles</Link>
       <header><p>{article.category}</p><h1>{article.title}</h1><div>{article.date}<span>By {article.author ?? "Ted Malanda"}</span><ArticleStats slug={article.slug} /></div></header>
-      <figure className={styles.image}><Image src={article.image ?? "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=1400&q=82"} alt={article.imageAlt ?? "Landscape accompanying the article"} fill sizes="(max-width: 860px) 100vw, 820px" priority unoptimized={bypassImageOptimizer(article.image)}/>{article.imageCaption ? <figcaption>{article.imageCaption}</figcaption> : null}</figure>
+      {article.image ? <figure className={styles.image}><Image src={article.image} alt={article.imageAlt ?? ""} fill sizes="(max-width: 860px) 100vw, 820px" priority unoptimized={bypassImageOptimizer(article.image)}/>{article.imageCaption ? <figcaption>{article.imageCaption}</figcaption> : null}</figure> : null}
       <div className={styles.body}>
         {article.content?.trim().startsWith("<") ? <div dangerouslySetInnerHTML={{__html:sanitizeHtml(article.content,{allowedTags:["p","h2","h3","strong","em","s","blockquote","ul","ol","li","a","img","br"],allowedAttributes:{a:["href","target","rel"],img:["src","alt","title","width","height"]}})}}/> : (article.content ?? "Some stories begin quietly, in a conversation overheard on a bus or a small incident that refuses to leave the mind.").split(/\n\s*\n/).map((block,index)=>block.startsWith("## ")?<h2 key={index}>{block.slice(3)}</h2>:<p key={index}>{block}</p>)}
         {article.originalPublication ? <p className={styles.preview}>Originally published by {article.originalPublication}.</p> : null}
       </div>
+      <aside style={{borderTop:"1px solid var(--color-border)",padding:"1.5rem 0"}}><strong>About the writer</strong><p>Ted Malanda is a Kenyan writer, humorist, editor and conservation educationist.</p><Link href="/about">More about Ted →</Link></aside>
       <ArticleReactions slug={article.slug} />
       <ReadTracker slug={article.slug}/>
     </article>

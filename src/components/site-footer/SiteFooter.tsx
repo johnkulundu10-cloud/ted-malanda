@@ -10,7 +10,7 @@ const socials = [
 export function SiteFooter({showCta=false}:{showCta?:boolean}) {
   return (
     <footer className={styles.footer}>
-      {showCta?<div className={styles.ctaWrap}><section className={styles.cta} aria-labelledby="stay-informed"><div><p>FOLLOW THE WRITING</p><h2 id="stay-informed">Stay informed. Stay ahead.</h2><span>New stories, sharp observations and rediscovered favourites from Ted Malanda.</span></div><Link href="https://www.facebook.com/ted.malanda/" target="_blank" rel="noreferrer">Follow on Facebook →</Link></section></div>:null}
+      {showCta?<div className={styles.ctaWrap}><section className={styles.cta} aria-labelledby="stay-informed"><div><p>FOLLOW THE WRITING</p><h2 id="stay-informed">Let’s keep in touch.</h2><span>New stories, sharp observations and rediscovered favourites from Ted Malanda.</span></div><Link href="https://www.facebook.com/ted.malanda/" target="_blank" rel="noreferrer">Follow on Facebook →</Link></section></div>:null}
       <div className={styles.inner}>
         <div className={styles.identity}>
           <Link className={styles.wordmark} href="/">TED MALANDA</Link>
@@ -18,9 +18,11 @@ export function SiteFooter({showCta=false}:{showCta?:boolean}) {
         </div>
         <nav className={styles.links} aria-label="Footer navigation">
           <p>Explore</p>
-          <Link href="/articles">Articles</Link>
+          <Link href="/articles">Writing</Link>
           <Link href="/archive">Archive</Link>
           <Link href="/ted-talk">Ted Talk</Link>
+          <Link href="/conservation">Conservation</Link>
+          <Link href="/contact">Contact</Link>
           <Link href="/about">About</Link>
           <Link href="/search">Search</Link>
           <Link href="/privacy">Privacy</Link>

@@ -19,11 +19,11 @@ const readingFont = Source_Serif_4({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "Ted Malanda", template: "%s — Ted Malanda" },
-  description: "Stories, commentary and observations by Kenyan writer and editor Ted Malanda.",
+  title: { default: "Ted Malanda — Writer, Humorist & Conservation Educationist", template: "%s — Ted Malanda" },
+  description: "Personal website of Ted Malanda, Kenyan writer, humorist, editor and conservation educationist.",
   openGraph: {
     title: "Ted Malanda",
-    description: "Stories, commentary and observations by Kenyan writer and editor Ted Malanda.",
+    description: "Personal website of Ted Malanda, Kenyan writer, humorist, editor and conservation educationist.",
     url: "/",
     siteName: "Ted Malanda",
     type: "website",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Ted Malanda",
-    description: "Stories, commentary and observations by Kenyan writer and editor Ted Malanda.",
+    description: "Personal website of Ted Malanda, Kenyan writer, humorist, editor and conservation educationist.",
     images: ["/images/social/homepage-preview.png"],
   },
 };
