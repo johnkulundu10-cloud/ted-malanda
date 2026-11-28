@@ -3,6 +3,7 @@ export type Article = {
   title: string;
   category: string;
   date: string;
+  publishedAt?: string;
   year: string;
   excerpt: string;
   featured?: boolean;

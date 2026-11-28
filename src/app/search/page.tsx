@@ -4,7 +4,7 @@ import { getPublishedArticles } from "@/lib/content";
 import { getUncleTedColumns } from "@/lib/uncle-ted";
 import { SearchClient } from "./SearchClient";
 
-export const metadata = { title: "Search" };
+export const metadata = { title: "Search", description: "Search writing and Ted Talk columns by Ted Malanda.", robots: { index: false, follow: true } };
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q = "" } = await searchParams;

@@ -1,3 +1,7 @@
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { person, personId, breadcrumbs } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site-url";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer/SiteFooter";
@@ -5,6 +9,7 @@ import { SiteHeader } from "@/components/site-header/SiteHeader";
 import styles from "./page.module.css";
 import { getSiteSetting } from "@/lib/content";
 
+export const metadata = pageMetadata("/about", "About Ted Malanda", "Meet Ted Malanda, Kenyan writer, humorist, editor and conservation educationist.");
 export default async function AboutPage() {
   const defaults = {
     heading: "Writer. Editor. Observer of Kenyan life.",
@@ -27,6 +32,7 @@ export default async function AboutPage() {
   const about = { ...defaults, ...saved };
   return (
     <>
+      <JsonLd data={[person, {"@type":"ProfilePage",url:absoluteUrl("/about"),mainEntity:{"@id":personId}}, breadcrumbs([{name:"About",path:"/about"}])]}/>
       <SiteHeader />
       <main className={styles.main}>
         <div className={styles.copy}>

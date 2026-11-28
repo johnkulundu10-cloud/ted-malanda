@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/seo/JsonLd";
+import { articleSchema, breadcrumbs } from "@/lib/seo";
 import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -30,7 +32,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}) {
   const columns=await getUncleTedColumns();
   const column=columns.find((item)=>item.slug===slug);
   if(!column)notFound();
-  return <><SiteHeader/><main className={styles.detail}>
+  return <><JsonLd data={[articleSchema({path:`/ted-talk/${column.slug}`,title:column.title,summary:column.teaser||plain(column.letter).slice(0,180),date:column.publishedAt,image:column.image,category:"Ted Talk"}),breadcrumbs([{name:"Ted Talk",path:"/ted-talk"},{name:column.title,path:`/ted-talk/${column.slug}`}])]}/><SiteHeader/><main className={styles.detail}>
     <Link href="/ted-talk">← All Ted Talk columns</Link>
     <header><p>TED TALK WITH UNCLE TED · {column.date}</p><h1>{column.title}</h1>{column.teaser?<blockquote>{column.teaser}</blockquote>:null}</header>
     {column.image?<figure><Image src={column.image} alt={column.imageAlt??""} fill sizes="(max-width:860px) 100vw, 820px" unoptimized={bypassImageOptimizer(column.image)}/></figure>:null}

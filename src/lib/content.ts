@@ -24,7 +24,7 @@ function displayDate(value: string | null) {
 function mapRow(row: ArticleRow): Article {
   return {
     slug: row.slug, title: row.title, category: row.categories?.name ?? "Uncategorised",
-    date: displayDate(row.published_at), year: row.published_at?.slice(0, 4) ?? "",
+    date: displayDate(row.published_at), publishedAt: row.published_at ?? undefined, year: row.published_at?.slice(0, 4) ?? "",
     excerpt: row.excerpt ?? "", featured: row.is_featured, archived: row.is_archived,
     author: row.authors?.name ?? "Ted Malanda", content: row.content ?? undefined,
     image: usableArticleImage(row.image_url), imageAlt: row.image_alt ?? undefined,

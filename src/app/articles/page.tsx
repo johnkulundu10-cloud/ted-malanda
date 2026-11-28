@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { bypassImageOptimizer } from "@/lib/images";
 import Link from "next/link";
@@ -8,8 +9,8 @@ import { getPublishedArticles, getPublishedCategories } from "@/lib/content";
 import { ArticlesList } from "./ArticlesList";
 import styles from "./page.module.css";
 
-export const metadata = { title: "Writing" };
 
+export const metadata = pageMetadata("/articles", "Writing, Humour & Commentary", "Explore Ted Malanda’s Kenyan stories, humour, satire and public affairs commentary.");
 export default async function ArticlesPage({ searchParams }: { searchParams: Promise<{ category?: string; view?: string }> }) {
   const query = await searchParams;
   const [articles, categories] = await Promise.all([getPublishedArticles(), getPublishedCategories()]);

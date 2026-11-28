@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/seo/JsonLd";
+import { person, website, pageMetadata, description } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer/SiteFooter";
@@ -7,11 +9,13 @@ import { getUncleTedColumns } from "@/lib/uncle-ted";
 import { bypassImageOptimizer } from "@/lib/images";
 import styles from "./personal.module.css";
 
+export const metadata = { ...pageMetadata("/", "Ted Malanda – Writer, Humorist & Conservation Educationist", description), title: { absolute: "Ted Malanda – Writer, Humorist & Conservation Educationist" } };
+
 export default async function Home() {
   const [articles, columns, categories] = await Promise.all([getPublishedArticles().catch(()=>[]),getUncleTedColumns().catch(()=>[]),getPublishedCategories().catch(()=>[])]);
   const latest = articles.filter(a=>!a.archived).slice(0,3);
   const archive = articles.filter(a=>a.archived).slice(0,4);
-  return <><SiteHeader/><main className={styles.main}>
+  return <><JsonLd data={[person, website]}/><SiteHeader/><main className={styles.main}>
     <section className={styles.hero}><div><p className={styles.kicker}>Welcome to my corner of the internet</p><h1>I’m Ted Malanda.</h1><p><strong>Writer. Humorist. Editor. Conservation educationist.</strong></p><p>Stories about people, politics, wildlife and the wonderful absurdities of everyday Kenyan life.</p><div className={styles.buttons}><Link className={styles.button} href="/articles">Explore my writing →</Link><Link className={styles.secondary} href="/about">More about me</Link></div></div><Image src="/images/ted-cartoon.webp" alt="Ted Malanda’s cartoon portrait" width={958} height={960} priority/></section>
     <div className={styles.strip}><span>Journalism</span><span>Humour &amp; satire</span><span>Conservation</span><span>Kenyan life</span></div>
     <section className={styles.section}><div className={styles.heading}><h2>Latest from my desk</h2><Link href="/articles">All writing →</Link></div>{latest.length?<div className={styles.grid}>{latest.map(a=><article className={styles.card} key={a.slug}>{a.image&&<Link href={`/articles/${a.slug}`} className={styles.photo}><Image src={a.image} alt={a.imageAlt??""} fill sizes="(max-width:760px) 100vw, 33vw" unoptimized={bypassImageOptimizer(a.image)}/></Link>}<p className={styles.kicker}>{a.category}</p><h3><Link href={`/articles/${a.slug}`}>{a.title}</Link></h3><small>{a.date}</small><p>{a.excerpt}</p></article>)}</div>:<p>New writing will appear here when published. Explore the archive in the meantime.</p>}</section>

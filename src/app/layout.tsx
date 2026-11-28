@@ -18,6 +18,8 @@ const readingFont = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
+  alternates: { types: { "application/rss+xml": "/feed.xml" } },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   metadataBase: new URL(siteUrl),
   title: { default: "Ted Malanda — Writer, Humorist & Conservation Educationist", template: "%s — Ted Malanda" },
   description: "Personal website of Ted Malanda, Kenyan writer, humorist, editor and conservation educationist.",

@@ -1,2 +1,2 @@
-import { redirect } from "next/navigation";
-export default function AuthorPage(){redirect("/about");}
+import { permanentRedirect } from "next/navigation";
+export default function AuthorPage(){permanentRedirect("/about");}
