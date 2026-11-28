@@ -26,6 +26,7 @@ export function SiteFooter({showCta=false}:{showCta?:boolean}) {
           <Link href="/about">About</Link>
           <Link href="/search">Search</Link>
           <Link href="/privacy">Privacy</Link>
+          <Link href="/photo-credits">Photo credits</Link>
         </nav>
         <div className={styles.note}>
           <p>Follow Ted</p>

@@ -1,4 +1,4 @@
-import { articles as fallbackArticles, type Article } from "@/data/articles";
+import type { Article } from "@/data/articles";
 import { getSupabaseServer } from "@/lib/supabase-server";
 import { usableArticleImage } from "@/lib/images";
 
@@ -11,10 +11,6 @@ type ArticleRow = {
 };
 
 export type PublishedCategory = { name: string; slug: string };
-
-const fallbackCategories: PublishedCategory[] = [
-  "Humour & Satire", "Kenyan Life", "Memory & Place", "People & Society", "Public Affairs",
-].map((name) => ({ name, slug: name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") }));
 
 function displayDate(value: string | null) {
   if (!value) return "Draft";
@@ -34,15 +30,22 @@ function mapRow(row: ArticleRow): Article {
 
 export async function getPublishedArticles(): Promise<Article[]> {
   const supabase = await getSupabaseServer();
-  if (!supabase) return fallbackArticles;
-  const { data, error } = await supabase.from("articles")
-    .select("slug,title,excerpt,content,published_at,is_archived,is_featured,image_url,image_alt,image_caption,original_publication,authors(name),categories(name)")
-    .eq("status", "published").lte("published_at", new Date().toISOString())
-    .order("published_at", { ascending: false });
-  if (error || !data?.length) return fallbackArticles;
-  const databaseArticles = (data as unknown as ArticleRow[]).map(mapRow);
-  const databaseSlugs = new Set(databaseArticles.map((article) => article.slug));
-  return [...databaseArticles, ...fallbackArticles.filter((article) => !databaseSlugs.has(article.slug))];
+  if (!supabase) return [];
+  const rows: ArticleRow[] = [];
+  const batchSize = 500;
+  const publishedBefore = new Date().toISOString();
+  for (let offset = 0; ; offset += batchSize) {
+    const { data, error } = await supabase.from("articles")
+      .select("slug,title,excerpt,content,published_at,is_archived,is_featured,image_url,image_alt,image_caption,original_publication,authors(name),categories(name)")
+      .eq("status", "published").lte("published_at", publishedBefore)
+      .order("published_at", { ascending: false }).order("slug", { ascending: true })
+      .range(offset, offset + batchSize - 1);
+    if (error) throw new Error("Unable to load published articles", { cause: error });
+    const batch = (data ?? []) as unknown as ArticleRow[];
+    rows.push(...batch);
+    if (batch.length < batchSize) break;
+  }
+  return rows.map(mapRow);
 }
 
 export async function getPublishedArticle(slug: string) {
@@ -51,9 +54,9 @@ export async function getPublishedArticle(slug: string) {
 
 export async function getPublishedCategories(): Promise<PublishedCategory[]> {
   const supabase = await getSupabaseServer();
-  if (!supabase) return fallbackCategories;
+  if (!supabase) return [];
   const { data, error } = await supabase.from("categories").select("name,slug").order("name");
-  if (error || !data?.length) return fallbackCategories;
+  if (error || !data?.length) return [];
   return data.filter((item) => item.name && item.slug) as PublishedCategory[];
 }
 
