@@ -1,5 +1,6 @@
 "use client";
 
+import { CompactSelect } from "@/components/editorial/CompactSelect";
 import Image from "next/image";
 import { bypassImageOptimizer } from "@/lib/images";
 import Link from "next/link";
@@ -26,7 +27,7 @@ export function ArchiveList({ articles, categories: categoryNames }: { articles:
       <span>Filter by</span>
       <div>{categories.map((item) => <button className={category === item ? styles.active : ""} type="button" onClick={() => chooseCategory(item)} key={item}>{item}</button>)}</div>
     </div>
-    <label>Publication year <select value={year} onChange={e=>{setYear(e.target.value);setVisibleCount(12);}}><option value="All">All years</option>{years.map(y=><option key={y}>{y}</option>)}</select></label>
+    <CompactSelect id="archive-year" label="Publication year" value={year} options={[{value:"All",label:"All years"},...years.map(y=>({value:y,label:y}))]} onChange={v=>{setYear(v);setVisibleCount(12);}}/>
     {!filtered.length&&<p>No stories match these filters.</p>}
     <div className={styles.list}>{visible.map((article) => {
 

@@ -226,3 +226,5 @@
 }
 
 .row:has(> :only-child),.featured:has(> :only-child){grid-template-columns:1fr}.listHeading select{background:var(--color-surface);color:var(--color-text);border:1px solid var(--color-border);padding:.5rem;margin:.7rem 0}
+
+.listHeading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.listHeading h2{margin:0}

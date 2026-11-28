@@ -1,5 +1,6 @@
 import { JsonLd } from "@/components/seo/JsonLd";
 import { person, website, pageMetadata, description } from "@/lib/seo";
+import { EditorialPhoto } from "@/components/editorial/EditorialPhoto";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer/SiteFooter";
@@ -25,5 +26,6 @@ export default async function Home() {
     <section className={styles.section}><p className={styles.kicker}>Conservation &amp; environment</p><h2>Beyond the newsroom.</h2><p>Wildlife, the environment and the communities that live alongside nature are an important part of Ted’s professional interests.</p><Link className={styles.link} href="/conservation">Explore conservation →</Link></section>
     <section className={styles.section}><div className={styles.heading}><h2>Some stories never grow old.</h2><Link href="/archive">Browse archive →</Link></div><ul className={styles.rows}>{archive.map(a=><li key={a.slug}><Link href={`/articles/${a.slug}`}>{a.title}</Link><small>{a.date}</small></li>)}</ul>{!archive.length&&<p>Browse the collection for earlier writing.</p>}</section>
     <section className={styles.connect}><h2>Let’s keep in touch.</h2><p>The conversation continues on Facebook.</p><a className={styles.button} href="https://www.facebook.com/ted.malanda/" target="_blank" rel="noreferrer">Follow Ted on Facebook →</a></section>
+    <section className={styles.closingFeature}><EditorialPhoto name="nairobi"/><div><p className={styles.kicker}>Life around us</p><h2>Everywhere you look, there’s a story.</h2><p>From the streets of Nairobi to the quiet corners of the countryside, everyday life is full of small surprises and big questions. Take a moment to discover another story.</p><Link className={styles.button} href="/archive">Find your next read →</Link></div></section>
   </main><SiteFooter/></>;
 }

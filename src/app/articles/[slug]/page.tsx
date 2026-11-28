@@ -1,3 +1,5 @@
+import { FacebookCTA } from "@/components/editorial/FacebookCTA";
+import { readingFeed, PAGE_SIZE } from "@/lib/reading-feed";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { articleSchema, breadcrumbs } from "@/lib/seo";
 import Image from "next/image";
@@ -33,6 +35,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const articles = await getPublishedArticles();
   const article = articles.find((item) => item.slug === slug);
   if (!article) notFound();
+  const recommendations=readingFeed(articles,article.slug,article.category);
   return <><JsonLd data={[articleSchema({path:`/articles/${article.slug}`,title:article.title,summary:article.excerpt||plain(article.content??"").slice(0,180),date:article.publishedAt,image:article.image,category:article.category,author:article.author}),breadcrumbs([{name:"Writing",path:"/articles"},{name:article.title,path:`/articles/${article.slug}`}])]}/><SiteHeader /><main>
     <article className={styles.article}>
       <Link className={styles.back} href="/articles"><ArrowLeft size={15}/> All articles</Link>
@@ -43,9 +46,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         {article.originalPublication ? <p className={styles.preview}>Originally published by {article.originalPublication}.</p> : null}
       </div>
       <aside style={{borderTop:"1px solid var(--color-border)",padding:"1.5rem 0"}}><strong>About the writer</strong><p>Ted Malanda is a Kenyan writer, humorist, editor and conservation educationist.</p><Link href="/about">More about Ted →</Link></aside>
+      <FacebookCTA/>
       <ArticleReactions slug={article.slug} />
       <ReadTracker slug={article.slug}/>
     </article>
-    <ArticleRecommendations currentSlug={article.slug} currentCategory={article.category} articles={articles}/>
+    <ArticleRecommendations key={article.slug} currentSlug={article.slug} currentCategory={article.category} initialItems={recommendations.slice(0,PAGE_SIZE)} initialOffset={recommendations.length>PAGE_SIZE?PAGE_SIZE:null}/>
   </main><SiteFooter /></>;
 }

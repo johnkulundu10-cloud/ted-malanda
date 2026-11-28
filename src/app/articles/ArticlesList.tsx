@@ -1,5 +1,6 @@
 "use client";
 
+import { CompactSelect } from "@/components/editorial/CompactSelect";
 import Image from "next/image";
 import { bypassImageOptimizer } from "@/lib/images";
 import Link from "next/link";
@@ -19,7 +20,7 @@ export function ArticlesList({ articles, categories: categoryNames, initialCateg
   const visible = filtered.slice(0, visibleCount);
 
   return <section className={styles.writing} aria-labelledby="all-writing">
-    <div className={styles.listHeading}><h2 id="all-writing">All writing</h2><label>Order <select value={sort} onChange={e=>{setSort(e.target.value);setVisibleCount(12);}}><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label></div>
+    <div className={styles.listHeading}><h2 id="all-writing">All writing</h2><CompactSelect id="writing-order" label="Order" value={sort} options={[{value:"newest",label:"Newest first"},{value:"oldest",label:"Oldest first"}]} onChange={v=>{setSort(v);setVisibleCount(12);}}/></div>
     <div className={styles.filter} role="group" aria-label="Filter articles by category">
       <span>Filter by</span><div>{categories.map((item) => <button className={category === item ? styles.active : ""} type="button" onClick={() => { setCategory(item); setVisibleCount(12); router.replace(item === "All" ? "/articles?view=list#all-writing" : `/articles?category=${encodeURIComponent(item)}#all-writing`, { scroll: false }); }} key={item}>{item}</button>)}</div>
     </div>

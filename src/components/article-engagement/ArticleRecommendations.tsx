@@ -1,20 +1,16 @@
 "use client";
-
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { useCallback,useEffect,useRef,useState } from "react";
 import type { Article } from "@/data/articles";
-import { useReadArticles } from "@/lib/read-history";
 import styles from "./ArticleRecommendations.module.css";
-
-export function ArticleRecommendations({ currentSlug, currentCategory, articles }: { currentSlug:string; currentCategory:string; articles:Article[] }) {
-  const read = useReadArticles();
-  const available = articles.filter((item) => item.slug !== currentSlug && !read.has(item.slug));
-  const sameCategory = available.filter((item) => item.category === currentCategory);
-  const otherCategories = available.filter((item) => item.category !== currentCategory);
-  const recommendations = [...sameCategory, ...otherCategories].slice(0, 10);
-  if (!recommendations.length) return null;
-  return <aside className={styles.related}>
-    <p>KEEP READING</p>
-    <div className={styles.grid}>{recommendations.map((item) => <Link href={`/articles/${item.slug}`} key={item.slug}><span><small>{item.category}</small>{item.title}</span><ArrowRight size={17}/></Link>)}</div>
-  </aside>;
+function StoryImage({item}:{item:Article}){const [failed,setFailed]=useState(false);return <div className={styles.image}>{item.image&&!failed?<Image src={item.image} alt={item.imageAlt??""} fill sizes="(max-width: 650px) 100vw, 50vw" unoptimized onError={()=>setFailed(true)}/>:<div className={styles.placeholder}><Image src="/images/ted-cartoon.webp" alt="" width={110} height={110}/><span>From Ted’s desk</span></div>}</div>}
+export function ArticleRecommendations({currentSlug,currentCategory,initialItems,initialOffset}:{currentSlug:string;currentCategory:string;initialItems:Article[];initialOffset:number|null}){
+ const [items,setItems]=useState(initialItems);const [offset,setOffset]=useState(initialOffset);const [loading,setLoading]=useState(false);const [error,setError]=useState(false);const sentinel=useRef<HTMLDivElement>(null);const inFlight=useRef(false);const abort=useRef<AbortController|null>(null);
+ useEffect(()=>()=>abort.current?.abort(),[]);
+ const load=useCallback(async()=>{if(offset===null||inFlight.current)return;inFlight.current=true;setLoading(true);setError(false);const controller=new AbortController();abort.current=controller;try{const params=new URLSearchParams({slug:currentSlug,category:currentCategory,offset:String(offset)});const response=await fetch(`/api/reading?${params}`,{signal:controller.signal});if(!response.ok)throw new Error("Unable to fetch stories");const data=await response.json() as {items:Article[];nextOffset:number|null};setItems(old=>{const keys=new Set(old.map(a=>a.slug));return [...old,...data.items.filter(a=>!keys.has(a.slug))]});setOffset(data.nextOffset)}catch{if(!controller.signal.aborted)setError(true)}finally{inFlight.current=false;if(!controller.signal.aborted)setLoading(false)}},[offset,currentSlug,currentCategory]);
+ useEffect(()=>{const node=sentinel.current;if(!node||offset===null||error||loading||typeof IntersectionObserver==="undefined")return;const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))void load()},{rootMargin:"350px"});observer.observe(node);return()=>observer.disconnect()},[offset,error,loading,load]);
+ if(!items.length)return null;
+ return <section className={styles.related} aria-label="Keep reading"><p className={styles.kicker}>From the writing desk</p><h2>Keep reading.</h2><p className={styles.intro}>Another story is always just around the corner.</p><div className={styles.grid}>{items.map(item=><Link href={`/articles/${item.slug}`} key={item.slug} className={styles.card}><StoryImage item={item}/><div className={styles.copy}><small>{item.category} · {item.date}</small><h3>{item.title}</h3>{item.excerpt&&<p>{item.excerpt}</p>}<span>Read story <ArrowRight size={15}/></span></div></Link>)}</div><div ref={sentinel} className={styles.status} aria-live="polite">{loading?"Loading more stories…":offset!==null?<button onClick={()=>void load()}>{error?"Couldn’t load stories — try again":"Load more stories"}</button>:"You’ve reached the end of this collection."}</div></section>
 }

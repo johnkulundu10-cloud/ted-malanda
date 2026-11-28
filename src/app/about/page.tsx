@@ -2,6 +2,8 @@ import { pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { person, personId, breadcrumbs } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site-url";
+import { EditorialPhoto } from "@/components/editorial/EditorialPhoto";
+import { bypassImageOptimizer } from "@/lib/images";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer/SiteFooter";
@@ -24,7 +26,7 @@ export default async function AboutPage() {
     closing_heading: "Old stories, new observations.",
     closing_body: "The collection will continue to grow as earlier columns are prepared for the archive and new work is published.",
     closing_note: "",
-    image_url: "/images/ted-portrait.webp",
+    image_url: "/images/ted-malanda.png",
     image_alt: "Portrait of Ted Malanda",
     image_caption: "Ted Malanda",
   };
@@ -47,7 +49,7 @@ export default async function AboutPage() {
           </div>
         </div>
         <figure className={styles.portrait}>
-          <Image src="/images/ted-portrait.webp" alt="Ted Malanda seated in a checked shirt" width={900} height={900} priority  />
+          <Image src={about.image_url === "/images/ted-portrait.webp" ? "/images/ted-malanda.png" : about.image_url || "/images/ted-malanda.png"} alt={about.image_alt} width={900} height={900} priority unoptimized={bypassImageOptimizer(about.image_url)} />
           <figcaption>{about.image_caption}</figcaption>
         </figure>
         <section className={styles.more}>
@@ -58,14 +60,14 @@ export default async function AboutPage() {
             {about.more_note ? <p>{about.more_note}</p> : null}
           </div>
         </section>
-        <section className={styles.more}><h2>Beyond journalism</h2><div><p>Ted’s work also encompasses conservation education, environmental communication and editorial consulting.</p><p><Link href="/conservation">Explore conservation →</Link></p><p><Link href="/contact">Professional enquiries →</Link></p></div></section>
-        <section className={styles.closing}>
+        <section className={styles.more}><div><p className={styles.kicker}>A wider perspective</p><h2>Beyond journalism</h2><EditorialPhoto name="elephants"/></div><div><p>Ted’s work also encompasses conservation education, environmental communication and editorial consulting.</p><p><Link href="/conservation">Explore conservation →</Link></p><p><Link href="/contact">Professional enquiries →</Link></p></div></section>
+        <section className={styles.journey}><p className={styles.kicker}>The threads that connect the work</p><h2>Three sides of the same story.</h2><div className={styles.journeyGrid}>{[{title:"The writer",text:"Humour, culture and the contradictions of everyday Kenyan life.",href:"/articles"},{title:"The editor",text:"A career shaped by curiosity, clarity and the craft of storytelling.",href:"/archive"},{title:"The conservation educationist",text:"An interest in wildlife, communities and the natural world.",href:"/conservation"}].map(x=><Link key={x.title} href={x.href}><h3>{x.title}</h3><p>{x.text}</p><span>Explore →</span></Link>)}</div></section><section className={styles.closing}>
           <p className={styles.kicker}>ON THIS WEBSITE</p>
           <h2>{about.closing_heading}</h2>
           <p>{about.closing_body}</p>
           {about.closing_note ? <p>{about.closing_note}</p> : null}
         </section>
-      </main>
+      <section className={styles.more}><h2>Join the conversation.</h2><div><p>Discover more stories or connect with Ted beyond the website.</p><Link href="/contact">Get in touch →</Link></div></section></main>
       <SiteFooter />
     </>
   );

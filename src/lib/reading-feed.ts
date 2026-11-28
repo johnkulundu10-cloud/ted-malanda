@@ -1,0 +1,3 @@
+import type { Article } from "@/data/articles";
+export const PAGE_SIZE=12;
+export function readingFeed(articles:Article[],slug:string,category:string){const normalize=(title:string)=>title.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();const seen=new Set<string>(articles.filter(a=>a.slug===slug).map(a=>normalize(a.title)));const unique=articles.filter(a=>{const key=normalize(a.title);if(a.slug===slug||seen.has(key))return false;seen.add(key);return true});return [...unique.filter(a=>a.category===category),...unique.filter(a=>a.category!==category)].map(a=>({slug:a.slug,title:a.title,category:a.category,date:a.date,year:a.year,excerpt:a.excerpt,image:a.image,imageAlt:a.imageAlt}));}
